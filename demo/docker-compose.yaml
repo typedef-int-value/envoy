@@ -44,7 +44,7 @@ services:
         TEST_CA_PASSPHRASE: "testcapassphrase"
         TEST_CLIENT_PASSPHRASE: "testclientpassphrase"
     ports:
-      - 127.0.0.1:8443:443
+      - 0.0.0.0:58443:443
     networks:
       - envoy-net
     volumes:
@@ -63,7 +63,7 @@ services:
   envoy:
     image: envoy:latest
     ports:
-      - 127.0.0.1:8000:8000
+      - 0.0.0.0:58000:8000
     restart: unless-stopped
     networks:
       - envoy-net
@@ -80,7 +80,7 @@ services:
   envoy-admin:
     image: envoy:latest
     ports:
-      - 127.0.0.1:8001:8001
+      - 0.0.0.0:58001:8001
     restart: unless-stopped
     networks:
       - envoy-net
@@ -99,7 +99,7 @@ services:
   envoy-db:
     image: timescale/timescaledb:latest-pg10
     ports:
-      - 127.0.0.1:8003:5432
+      - 0.0.0.0:58003:5432
     volumes:
       - postgres_data:/var/lib/postgresql/data/
     networks:
